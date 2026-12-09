@@ -149,3 +149,31 @@ a{text-decoration:none;color:inherit}
 .lightbox-open{overflow:hidden}
 @media(max-width:700px){.event-card{grid-template-columns:1fr}.event-cover{min-height:230px}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-grid img{height:180px}}
 @media(max-width:420px){.photo-grid{grid-template-columns:1fr}.lightbox{padding:55px 12px}.lightbox button{width:40px;height:40px}.lightbox-prev{left:5px}.lightbox-next{right:5px}}
+
+
+/* Acabamento da grade de fotos */
+.photo-grid{
+  gap:20px;
+  align-items:stretch;
+}
+.photo-grid img{
+  height:240px;
+  padding:6px;
+  background:#f1f4f8;
+  border:1px solid #e3eaf2;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(20,48,80,.08);
+  transition:transform .2s,box-shadow .2s;
+}
+.photo-grid img:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 22px rgba(20,48,80,.14);
+}
+@media(max-width:700px){
+  .photo-grid{gap:14px}
+  .photo-grid img{height:190px}
+}
+@media(max-width:420px){
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo-grid img{height:160px;padding:4px}
+}
