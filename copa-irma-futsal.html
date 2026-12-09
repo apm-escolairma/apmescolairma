@@ -11,33 +11,54 @@
 <header class="header"><div class="container nav">
   <a class="brand" href="index.html"><img src="logo-apm.jpg" alt="Logotipo APM"><div><strong>APM</strong><span>ASSOCIAÇÃO DE PAIS E MESTRES<br>E.M. PROFª IRMA DE LIMA MATOS</span></div></a>
   <nav class="menu">
-    <a href="index.html">INÍCIO</a>
-    <a href="quem-somos.html">QUEM SOMOS</a>
-    <a href="diretoria.html">DIRETORIA</a>
-    <a href="transparencia.html">TRANSPARÊNCIA</a>
-    <a href="galeria.html" class="active">GALERIA</a>
+    <a href="index.html">INÍCIO</a><a href="quem-somos.html">QUEM SOMOS</a><a href="diretoria.html">DIRETORIA</a><a href="transparencia.html">TRANSPARÊNCIA</a><a href="galeria.html" class="active">GALERIA</a>
   </nav>
   <a class="whatsapp" href="https://wa.me/556791196819" target="_blank" rel="noopener">☏ FALE CONOSCO</a>
 </div></header>
 
-<section class="page-hero"><div class="container"><p style="margin:0 0 8px"><a href="galeria.html">← Voltar à Galeria</a></p><h1>4ª Copa Irma de Futsal</h1></div></section>
+<section class="page-hero"><div class="container"><p class="gallery-back"><a href="galeria.html">← Voltar à Galeria</a></p><h1>4ª Copa Irma de Futsal</h1></div></section>
 <section class="page-content">
   <div class="container">
-    <p style="text-align:center;font-size:1.08rem;line-height:1.7;margin:0 auto 30px;max-width:850px">
-      Confira os registros da 4ª Copa Irma de Futsal. As imagens serão acrescentadas nesta página.
-    </p>
-    <div class="photo-grid">
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 1</strong><small>Adicione sua imagem</small></div>
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 2</strong><small>Adicione sua imagem</small></div>
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 3</strong><small>Adicione sua imagem</small></div>
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 4</strong><small>Adicione sua imagem</small></div>
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 5</strong><small>Adicione sua imagem</small></div>
-      <div class="photo-placeholder"><span>📷</span><strong>Foto 6</strong><small>Adicione sua imagem</small></div>
+    <p class="gallery-intro">Confira os registros da 4ª Copa Irma de Futsal. As fotografias serão organizadas neste espaço.</p>
+    <div class="photo-grid" aria-label="Álbum de fotografias da 4ª Copa Irma de Futsal">
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 1</strong></div>
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 2</strong></div>
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 3</strong></div>
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 4</strong></div>
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 5</strong></div>
+      <div class="photo-placeholder"><span>📷</span><strong>Espaço para foto 6</strong></div>
     </div>
+    <p class="gallery-note">Quando as fotografias forem adicionadas, elas aparecerão aqui em grade. Ao clicar em qualquer uma, será possível visualizá-la ampliada.</p>
     <p style="text-align:center;margin-top:30px"><a class="btn" href="galeria.html">VOLTAR À GALERIA</a></p>
   </div>
 </section>
 
+<div class="lightbox" id="photoLightbox" aria-hidden="true">
+  <button class="lightbox-close" type="button" aria-label="Fechar">×</button>
+  <button class="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
+  <img class="lightbox-image" src="" alt="">
+  <button class="lightbox-next" type="button" aria-label="Próxima foto">›</button>
+  <div class="lightbox-counter" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  const box=document.getElementById('photoLightbox');
+  if(!box)return;
+  const image=box.querySelector('.lightbox-image');
+  const counter=box.querySelector('.lightbox-counter');
+  const close=box.querySelector('.lightbox-close');
+  const prev=box.querySelector('.lightbox-prev');
+  const next=box.querySelector('.lightbox-next');
+  let photos=[],index=0;
+  function show(i){index=(i+photos.length)%photos.length;image.src=photos[index].src;image.alt=photos[index].alt||'Fotografia da 4ª Copa Irma de Futsal';counter.textContent=(index+1)+' / '+photos.length;}
+  function open(i){photos=Array.from(document.querySelectorAll('.photo-grid img'));if(!photos.length)return;show(i);box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.body.classList.add('lightbox-open');close.focus();}
+  function hide(){box.classList.remove('is-open');box.setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');image.src='';}
+  document.querySelector('.photo-grid').addEventListener('click',function(e){const img=e.target.closest('img');if(img){const all=Array.from(this.querySelectorAll('img'));open(all.indexOf(img));}});
+  close.addEventListener('click',hide);prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
+  box.addEventListener('click',e=>{if(e.target===box)hide();});
+  document.addEventListener('keydown',e=>{if(!box.classList.contains('is-open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);});
+})();
+</script>
 <footer class="footer">
   <div class="container footer-main">
     <div class="footer-brand"><img src="logo-apm.jpg" alt="Logotipo da APM"><div><strong style="font-size:1.7rem">APM</strong><br><span>ASSOCIAÇÃO DE PAIS E MESTRES<br>E.M. PROFª IRMA DE LIMA MATOS</span></div></div>
