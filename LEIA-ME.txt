@@ -1,0 +1,30 @@
+ATUALIZAÇÃO DA GALERIA - SITE APM
+
+Arquivos novos:
+- galeria.html
+- copa-irma-futsal.html
+
+1) Envie os dois arquivos novos para a raiz do repositório GitHub:
+   https://github.com/apm-escolairma/apmescolairma
+
+2) Abra style.css no GitHub, clique no lápis (Edit) e cole o conteúdo de
+   galeria-estilos.css.txt no FINAL do arquivo. Salve com Commit changes.
+
+3) Em CADA página que já existe (index.html, quem-somos.html, diretoria.html
+   e transparencia.html), acrescente dentro de <nav class="menu"> esta linha:
+   <a href="galeria.html" class="">GALERIA</a>
+   Em galeria.html e copa-irma-futsal.html o menu já está pronto.
+
+4) Para adicionar as fotos depois, crie uma pasta chamada imagens-copa-irma
+   e envie as imagens. Depois será preciso trocar os espaços de Foto 1, Foto 2
+   etc. por tags de imagem com o nome exato dos arquivos.
+
+IMPORTANTE:
+- Não apague os arquivos atuais.
+- Faça as alterações uma de cada vez.
+- A página publicada é:
+  https://apm-escolairma.github.io/apmescolairma/
+
+OBSERVAÇÃO:
+O pacote contém somente as páginas novas e o complemento de CSS. O menu das
+quatro páginas antigas precisa receber a linha indicada acima.
